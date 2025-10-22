@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note Online - App Remota</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Note Online</h1>
+            <p class="subtitle">Gestisci le tue note ovunque tu sia</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Form per creare/modificare note -->
+            <div class="note-form-container">
+                <h2 id="form-title">Nuova Nota</h2>
+                <form id="note-form">
+                    <input type="hidden" id="note-id">
+
+                    <div class="form-group">
+                        <label for="note-title">Titolo</label>
+                        <input type="text" id="note-title" placeholder="Inserisci il titolo..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="note-category">Categoria</label>
+                        <select id="note-category">
+                            <option value="generale">Generale</option>
+                            <option value="lavoro">Lavoro</option>
+                            <option value="personale">Personale</option>
+                            <option value="idee">Idee</option>
+                            <option value="todo">To-Do</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="note-content">Contenuto</label>
+                        <textarea id="note-content" rows="8" placeholder="Scrivi qui la tua nota..." required></textarea>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary">
+                            <span id="btn-text">Salva Nota</span>
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none;">
+                            Annulla
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Lista delle note -->
+            <div class="notes-container">
+                <div class="notes-header">
+                    <h2>Le Tue Note</h2>
+                    <div class="filter-container">
+                        <label for="category-filter">Filtra:</label>
+                        <select id="category-filter">
+                            <option value="tutte">Tutte</option>
+                            <option value="generale">Generale</option>
+                            <option value="lavoro">Lavoro</option>
+                            <option value="personale">Personale</option>
+                            <option value="idee">Idee</option>
+                            <option value="todo">To-Do</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="notes-list" class="notes-list">
+                    <div class="loading">Caricamento note...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
